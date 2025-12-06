@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Chat</title>
+    <style>
+        /* Basic reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            height: 100vh;
+        }
+
+        .chat {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .chat-container {
+            width: 380px;
+            height: 650px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .user-bar {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .back {
+            font-size: 20px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .avatar img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .name {
+            flex-grow: 1;
+        }
+
+        .name span {
+            display: block;
+        }
+
+        .name #name {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .status {
+            font-size: 12px;
+            color: #4caf50;
+        }
+
+        .actions {
+            font-size: 20px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        /* Conversation */
+        .conversation {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+
+        .message {
+            display: inline-block;
+            padding: 10px;
+            border-radius: 15px;
+            margin: 10px 0;
+            max-width: 75%;
+        }
+
+        .sent {
+            background-color: #dcf8c6;
+            align-self: flex-end;
+        }
+
+        .received {
+            background-color: #ffffff;
+            align-self: flex-start;
+        }
+
+        .time {
+            font-size: 10px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        /* Chat Input */
+        .chat-input {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .emoji, .photo, .send {
+            font-size: 20px;
+            cursor: pointer;
+            margin: 0 10px;
+        }
+
+        input {
+            flex-grow: 1;
+            padding: 8px;
+            border-radius: 15px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        /* Additional styles */
+        .chat-container {
+            animation: slideIn 0.3s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            0% {
+                transform: translateY(100%);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat">
+        <div class="chat-container">
+            <!-- User Header -->
+            <div id="call" class="user-bar">
+                <div class="back">
+                    <i class="zmdi zmdi-arrow-left"></i>
+                </div>
+                <div class="avatar">
+                    <img decoding="async" src="https://avatars.githubusercontent.com/u/155313517?v=4" alt="Avatar">
+                </div>
+                <div class="name">
+                    <span id="name">BHARATH V</span>
+                    <span class="status">Online</span>
+                </div>
+                <div class="actions more">
+                    <i class="zmdi zmdi-more-vert"></i>
+                </div>
+                <div class="actions attachment">
+                    <i class="zmdi zmdi-attachment-alt"></i>
+                </div>
+                <div class="actions">
+                    <i class="zmdi zmdi-phone"></i>
+                </div>
+            </div>
+
+            <!-- Conversation Container -->
+            <div class="conversation">
+                <div class="conversation-container" id="messages">
+                    <div class="message sent">
+                        <p>Hello!</p>
+                        <span class="time">10:00 AM</span>
+                    </div>
+                    <div class="message received">
+                        <p>Hi there!</p>
+                        <span class="time">10:01 AM</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input Box -->
+            <div class="chat-input">
+                <div class="emoji">
+                    <i class="zmdi zmdi-smiley"></i>
+                </div>
+                <input type="text" id="messageInput" placeholder="Type a message">
+                <div class="photo">
+                    <i class="zmdi zmdi-camera"></i>
+                </div>
+                <div class="send" id="sendMessage">
+                    <i class="zmdi zmdi-mail-send"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Send message function
+        const sendMessageButton = document.getElementById('sendMessage');
+        const messageInput = document.getElementById('messageInput');
+        const messagesContainer = document.getElementById('messages');
+
+        sendMessageButton.addEventListener('click', function() {
+            const messageText = messageInput.value.trim();
+            if (messageText !== "") {
+                const newMessage = document.createElement('div');
+                newMessage.classList.add('message', 'sent');
+                newMessage.innerHTML = `<p>${messageText}</p><span class="time">${new Date().toLocaleTimeString().slice(0, 5)}</span>`;
+                messagesContainer.appendChild(newMessage);
+                messageInput.value = "";
+                messagesContainer.scrollTop = messagesContainer.scrollHeight; // Auto-scroll to bottom
+            }
+        });
+
+        // Allow pressing Enter to send a message
+        messageInput.addEventListener('keypress', function(event) {
+            if (event.key === "Enter") {
+                sendMessageButton.click();
+            }
+        });
+    </script>
+
+</body>
+</html>

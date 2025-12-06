@@ -1,0 +1,99 @@
+/* General Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f7fc;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Container Styling */
+.container {
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 500px;
+}
+
+h1 {
+    color: #007bff;
+    font-size: 28px;
+}
+
+h2 {
+    color: #333;
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+.logo {
+    width: 100px;
+    height: auto;
+    margin-top: 20px;
+}
+
+form {
+    margin-top: 20px;
+}
+
+/* Label Styling */
+label {
+    font-size: 16px;
+    color: #333;
+    font-weight: bold; /* Makes the label bold */
+    display: block; /* Ensures proper alignment */
+    margin-bottom: 10px; /* Adds space between the label and input */
+}
+
+/* Input Box Styling */
+input[type="email"] {
+    width: 80%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid #007bff; /* Adds a blue border for a polished look */
+    border-radius: 8px;
+    font-size: 16px;
+    box-shadow: inset 0px 1px 4px rgba(0, 0, 0, 0.1);
+    transition: border-color 0.3s;
+}
+
+input[type="email"]:focus {
+    border-color: #0056b3; /* Changes the border color on focus */
+    outline: none; /* Removes the default outline */
+}
+
+/* Submit Button Styling */
+input[type="submit"] {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+input[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+/* Error Message Styling */
+.message {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #f00;
+}
+
+/* Footer Styling */
+footer {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #777;
+}

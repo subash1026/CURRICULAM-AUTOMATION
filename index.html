@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIT Academic Curriculum Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome Back!</h1>
+        <img src="https://upload.wikimedia.org/wikipedia/en/7/77/Bannari_Amman_Institute_of_Technology_logo.png" alt="BIT Logo" class="logo">
+        <h2>BIT Academic Curriculum Portal</h2>
+
+        <form id="collegeForm" onsubmit="return handleEmailSubmit(event)">
+            <label for="email">Enter your Email:</label><br>
+            <input type="email" id="email" name="email" placeholder="example@bitsathy.ac.in" required><br><br>
+            <input type="submit" value="Login">
+        </form>
+
+        <div id="errorMessage" class="message"></div>
+
+        <footer>&copy; 2024 BIT Academic Portal. All Rights Reserved.</footer>
+    </div>
+
+    <script>
+        function handleEmailSubmit(event) {
+            event.preventDefault();
+            const email = document.getElementById("email").value;
+            const errorMessage = document.getElementById("errorMessage");
+
+            if (email.endsWith("@bitsathy.ac.in")) {
+                errorMessage.textContent = "";
+                window.location.href = "nextpage.html";
+            } else {
+                errorMessage.textContent = "Invalid username. Please Enter valid email ID";
+            }
+        }
+    </script>
+</body>
+</html>
